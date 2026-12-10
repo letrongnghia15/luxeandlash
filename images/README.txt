@@ -1,1 +1,1 @@
-Upload site photos here: hero.webp, services-lash.webp, services-brows.webp, services-skincare.webp, about.webp, logo.png
+Interim photos: free Pexels license (pexels.com/license). Replace with real studio photos, same file names.

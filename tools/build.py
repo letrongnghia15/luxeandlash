@@ -78,7 +78,7 @@ def footer():
 def business_schema():
     return {
         "@context": "https://schema.org", "@type": "BeautySalon", "@id": SITE + "#business",
-        "name": NAME, "url": SITE, "image": SITE + "images/hero.webp", "logo": SITE + "images/logo.png",
+        "name": NAME, "url": SITE, "image": SITE + "images/hero.jpg", "logo": SITE + "images/logo.png",
         "telephone": PHONE_TEL, "priceRange": "$$",
         "description": "Lash studio and spa in Lynnwood, WA offering classic, hybrid, volume and mega volume lash extensions, lash lifts and tints, facials, massage, and waxing.",
         "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": CITY, "addressRegion": STATE, "postalCode": ZIP, "addressCountry": "US"},
@@ -107,7 +107,7 @@ def page(fname, title, desc, body, active=None, schema=None, noindex=False):
 {robots}<link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}images/hero.webp">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}images/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -156,10 +156,10 @@ def faq_block(items):
 
 # ---------------------------------------------------------------- data
 FEATURED = [
-    ("Classic Lash Extensions", "Natural, individual lashes — one extension per natural lash for a clean, polished look that enhances your eyes without looking overdone.", "$200", "75 min", "services-lash.webp", "Close-up of a client with classic lash extensions"),
-    ("Hybrid Lash Extensions", "A mix of volume and classic lashes for a textured, wispy finish. Also available as Hybrid Wispy for extra texture.", "From $230", "75 min", "services-brows.webp", "Close-up of an eye with hybrid lash extensions"),
-    ("Volume &amp; Mega Volume", "Handcrafted fans for a fuller, fluffy look — or go Mega Volume for the most dramatic, dense set.", "From $250", "90 min", "services-skincare.webp", "Client with full volume lash extensions"),
-    ("Lash Lift &amp; Tint", "Lift and tint your natural lashes for a curled, defined, mascara-free look. No extensions required.", "$80", "60 min", "about.webp", "Natural lashes after a lash lift and tint"),
+    ("Classic Lash Extensions", "Natural, individual lashes — one extension per natural lash for a clean, polished look that enhances your eyes without looking overdone.", "$200", "75 min", "lash-classic.jpg", "Close-up of a client with classic lash extensions"),
+    ("Hybrid Lash Extensions", "A mix of volume and classic lashes for a textured, wispy finish. Also available as Hybrid Wispy for extra texture.", "From $230", "75 min", "lash-hybrid.jpg", "Close-up of an eye with hybrid lash extensions"),
+    ("Volume &amp; Mega Volume", "Handcrafted fans for a fuller, fluffy look — or go Mega Volume for the most dramatic, dense set.", "From $250", "90 min", "lash-volume.jpg", "Client with full volume lash extensions"),
+    ("Lash Lift &amp; Tint", "Lift and tint your natural lashes for a curled, defined, mascara-free look. No extensions required.", "$80", "60 min", "lash-lift.jpg", "Natural lashes after a lash lift and tint"),
 ]
 
 # Each category: (id, title, intro, rows, bookable). Row: (name, description, duration, price)
@@ -299,7 +299,7 @@ def build():
     why_html = "".join(f'<div class="why-card reveal"><span class="num">0{i}</span><h3 class="title-sm">{t}</h3><p class="muted">{d}</p></div>' for i, (t, d) in enumerate(why, 1))
 
     home = f'''<section class="hero">
-  {img("hero.webp", "Close-up portrait of a client with luxury lash extensions", "hero-media", eager=True)}
+  {img("hero.jpg", "Close-up portrait of a client with luxury lash extensions", "hero-media", eager=True)}
   <div class="hero-shade"></div>
   <div class="container hero-content">
     <p class="eyebrow">Lynnwood, Washington</p>
@@ -334,7 +334,7 @@ def build():
 
 <section class="section alt">
   <div class="container two-col align-center">
-    {img("about.webp", "Inside The Luxe and Lash studio in Lynnwood", "story-media reveal")}
+    {img("studio.jpg", "Inside The Luxe and Lash studio in Lynnwood", "story-media reveal")}
     <div class="reveal">
       <p class="eyebrow">Our Story</p>
       <h2 class="display">Luxury You Can Feel. Results You Can See.</h2>
@@ -432,7 +432,7 @@ def build():
   <p class="lead">The Luxe and Lash is more than a studio — it's a sanctuary in Lynnwood, WA where artistry, precision, and genuine care come together to make you feel extraordinary.</p>
 </div></section>
 <section class="section"><div class="container two-col align-center">
-  {img("about.webp", "The Luxe and Lash studio interior", "story-media reveal")}
+  {img("studio.jpg", "The Luxe and Lash studio interior", "story-media reveal")}
   <div class="reveal"><p class="eyebrow">How It Started</p><h2 class="display">A Studio Built on Craft.</h2>
   <p class="muted">The Luxe and Lash was founded with a single belief: that every person deserves to feel confident, beautiful, and cared for. What began as a passion for the art of lash design grew into a full-service studio dedicated to delivering a truly elevated experience.</p>
   <p class="muted">Located in Lynnwood, Washington, our studio is a calm, private space designed for your comfort. From the moment you walk in, every detail — the lighting, the products, the conversation — is intentional. We want you to leave not just looking your best, but feeling it.</p>
