@@ -28,8 +28,8 @@ ICON = {
 
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("about.html", "About"), ("book.html", "Book"), ("contact.html", "Contact")]
 
-LOGO = '<img class="logo-mark" src="images/logo-mark.webp" alt="" width="240" height="199"><img class="logo-name" src="images/logo-name.webp" alt="" width="480" height="133">'
-LOGO_FULL = '<img class="logo-full" src="images/logo-full.webp" alt="Luxe &amp; Lash logo" width="640" height="686" loading="lazy">'
+LOGO = '<img class="logo-mark" src="images/logo-mark.webp" alt="" width="240" height="199"><img class="logo-name" src="images/logo-name.webp?v=2" alt="" width="580" height="123">'
+LOGO_FULL = '<img class="logo-full" src="images/logo-full.webp?v=2" alt="The Luxe &amp; Lash logo" width="560" height="600" loading="lazy">'
 
 
 def header(active):
@@ -111,10 +111,10 @@ def page(fname, title, desc, body, active=None, schema=None, noindex=False):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}images/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f8ced2">
-<link rel="icon" href="images/favicon.png" type="image/png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" href="images/favicon.png" type="image/png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=pink2">
+<link rel="stylesheet" href="css/style.css?v=pink3">
 {ld}
 </head>
 <body>
