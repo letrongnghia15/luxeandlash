@@ -156,9 +156,9 @@ def faq_block(items):
 
 # ---------------------------------------------------------------- data
 FEATURED = [
-    ("Classic Lash Extensions", "Natural, individual lashes — one extension per natural lash for a clean, polished look that enhances your eyes without looking overdone.", "$200", "75 min", "lash-classic.jpg", "Close-up of a client with classic lash extensions"),
-    ("Hybrid Lash Extensions", "A mix of volume and classic lashes for a textured, wispy finish. Also available as Hybrid Wispy for extra texture.", "From $230", "75 min", "lash-hybrid.jpg", "Close-up of an eye with hybrid lash extensions"),
-    ("Volume &amp; Mega Volume", "Handcrafted fans for a fuller, fluffy look — or go Mega Volume for the most dramatic, dense set.", "From $250", "90 min", "lash-volume.jpg", "Client with full volume lash extensions"),
+    ("Classic Lash Extensions", "Natural, individual lashes — one extension per natural lash for a clean, polished look that enhances your eyes without looking overdone.", "$200", "75 min", "lash-classic.jpg", "Close-up of a closed eye with natural-looking lash extensions"),
+    ("Hybrid Lash Extensions", "A mix of volume and classic lashes for a textured, wispy finish. Also available as Hybrid Wispy for extra texture.", "From $230", "75 min", "lash-hybrid.jpg", "Close-up of an eye with wispy lash extensions"),
+    ("Volume &amp; Mega Volume", "Handcrafted fans for a fuller, fluffy look — or go Mega Volume for the most dramatic, dense set.", "From $250", "90 min", "lash-volume.jpg", "Close-up of a gray eye with full, dense lash extensions"),
     ("Lash Lift &amp; Tint", "Lift and tint your natural lashes for a curled, defined, mascara-free look. No extensions required.", "$80", "60 min", "lash-lift.jpg", "Natural lashes after a lash lift and tint"),
 ]
 
@@ -273,6 +273,24 @@ FAQ = [
 ]
 
 
+GALLERY = ['Wispy lash extensions on a brown eye',
+           'Full, dense lash extensions on a gray eye',
+           'Wispy lash extensions with freckles',
+           'Curled lash extensions with the eye closed',
+           'Spiky wispy lash extensions',
+           'Soft full lash extensions with a shaped brow',
+           'Lash extensions with pink accent lashes at the outer corner',
+           'Fluffy lash extensions seen from above',
+           'Dramatic dark lash extensions',
+           'Full fluffy lash extensions, close-up',
+           'Curled lash extensions and a shaded brow',
+           'Curled lash extensions on a closed eye',
+           'Glam lash extensions, soft-focus look',
+           'Long wispy lash extensions on a brown eye',
+           'Natural-looking lash extensions during an appointment',
+           'Lash extensions paired with a defined brow']
+
+
 def build():
     OUT.mkdir(exist_ok=True)
     for d in ("css", "js", "images"): (OUT / d).mkdir(exist_ok=True)
@@ -297,6 +315,8 @@ def build():
            ("Meticulous Detail", "We take our time because your lashes deserve nothing less than perfection."),
            ("All Budgets Welcome", "Luxury doesn't have to be out of reach. We have options for every budget.")]
     why_html = "".join(f'<div class="why-card reveal"><span class="num">0{i}</span><h3 class="title-sm">{t}</h3><p class="muted">{d}</p></div>' for i, (t, d) in enumerate(why, 1))
+
+    gallery = "".join(f'<li>{img(f"gallery/lash-{i:02d}.jpg", a)}</li>' for i, a in enumerate(GALLERY, 1))
 
     home = f'''<section class="hero">
   {img("hero.jpg", "Close-up portrait of a client with luxury lash extensions", "hero-media", eager=True)}
@@ -332,7 +352,14 @@ def build():
   </div>
 </section>
 
-<section class="section alt">
+<section class="section alt" id="gallery">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Our Work</p><h2 class="display">Lash Gallery</h2></div>
+    <ul class="gallery-grid reveal">{gallery}</ul>
+  </div>
+</section>
+
+<section class="section">
   <div class="container two-col align-center">
     {img("studio.jpg", "Inside The Luxe and Lash studio in Lynnwood", "story-media reveal")}
     <div class="reveal">

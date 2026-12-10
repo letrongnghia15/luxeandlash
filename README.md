@@ -6,7 +6,7 @@ Static website for The Luxe and Lash (Lynnwood, WA), rebuilt from the GoDaddy Ai
 `index.html` · `services.html` · `about.html` · `book.html` · `contact.html` · `privacy.html` · `terms.html` · `404.html`
 
 ## Before going live (TODO)
-1. **Images** – interim free Pexels photos are in `images/` (hero, lash-classic, lash-hybrid, lash-volume, lash-lift, studio .jpg). Replace with real studio photos using the same file names.
+1. **Images** – interim free Pexels photos are in `images/` (hero, lash-lift, studio .jpg). Replace with real studio photos using the same file names.
 2. **Phone** – (425) 728-4277 (done).
 3. **Booksy link** – replace `https://booksy.com` with the studio's own Booksy page.
 4. **Forms** – create a free form at formspree.io and replace `YOUR_FORM_ID`.
