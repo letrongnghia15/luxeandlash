@@ -3,7 +3,7 @@
 import json, os, pathlib
 
 OUT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://letrongnghia15.github.io/luxeandlash/"   # change to https://theluxeandlash.com/ once the domain points here
+SITE = "https://theluxeandlash.com/"
 NAME = "The Luxe and Lash"
 PHONE_DISPLAY = "(425) 555-1234"   # TODO: real phone
 PHONE_TEL = "+14255551234"

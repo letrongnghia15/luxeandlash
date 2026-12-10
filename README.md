@@ -20,5 +20,5 @@ Static website for The Luxe and Lash (Lynnwood, WA), rebuilt from the GoDaddy Ai
 When the domain (e.g. theluxeandlash.com) is ready:
 1. Repo **Settings → Pages → Custom domain**: enter the domain, then tick **Enforce HTTPS**.
 2. At the domain registrar, add DNS records: 4 `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` for `www` → `letrongnghia15.github.io`.
-3. Change `SITE` in the build script (or find/replace `https://letrongnghia15.github.io/luxeandlash/`) to the new domain so canonical URLs, sitemap and schema point to it.
+3. `SITE` in `tools/build.py` is set to https://theluxeandlash.com/ — run `python3 tools/build.py` after editing content there.
 4. Submit `sitemap.xml` in Google Search Console and set up the Google Business Profile with the same name, address and phone.
