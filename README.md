@@ -9,7 +9,7 @@ Static website for The Luxe and Lash (Lynnwood, WA), rebuilt from the GoDaddy Ai
 1. **Images** – add these files to `images/` (names must match):
    `hero.webp`, `services-lash.webp`, `services-brows.webp`, `services-skincare.webp`, `about.webp`, `logo.png`.
    Until they are added, the image areas show a dark gold gradient.
-2. **Phone** – replace `(425) 555-1234` (placeholder).
+2. **Phone** – (425) 728-4277 (done).
 3. **Booksy link** – replace `https://booksy.com` with the studio's own Booksy page.
 4. **Forms** – create a free form at formspree.io and replace `YOUR_FORM_ID`.
 5. **Reviews** – paste real client reviews in the "What Our Clients Say" section of `index.html` (template is in a comment there).
