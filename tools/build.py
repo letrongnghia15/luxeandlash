@@ -28,7 +28,8 @@ ICON = {
 
 NAV = [("index.html", "Home"), ("services.html", "Services"), ("about.html", "About"), ("book.html", "Book"), ("contact.html", "Contact")]
 
-LOGO = '<span class="logo-mark" aria-hidden="true">✦</span><span class="logo-text"><span>The Luxe</span><span>and Lash</span></span>'
+LOGO = '<img class="logo-mark" src="images/logo-mark.webp" alt="" width="240" height="199"><img class="logo-name" src="images/logo-name.webp" alt="" width="480" height="133">'
+LOGO_FULL = '<img class="logo-full" src="images/logo-full.webp" alt="Luxe &amp; Lash logo" width="640" height="686" loading="lazy">'
 
 
 def header(active):
@@ -50,7 +51,7 @@ def footer():
     return f'''<footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <a class="logo" href="index.html">{LOGO}</a>
+      <a class="logo" href="index.html">{LOGO_FULL}</a>
       <p class="muted footer-tag">Elevate Your Beauty.<br>Define Your Confidence.</p>
       <div class="socials">
         <a href="{IG}" aria-label="Instagram" target="_blank" rel="noopener">{ICON["ig"]}</a>
@@ -109,11 +110,11 @@ def page(fname, title, desc, body, active=None, schema=None, noindex=False):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}images/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0d0d0d">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8ced2">
+<link rel="icon" href="images/favicon.png" type="image/png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=pink1">
 {ld}
 </head>
 <body>
@@ -582,7 +583,6 @@ def build():
     urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>2026-12-08</lastmod><priority>{'1.0' if p == '' else '0.8' if p in pages[1:5] else '0.3'}</priority></url>\n" for p in pages)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
-    (OUT / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0d0d0d"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" text-anchor="middle" fill="#C9A66B">L</text></svg>\n')
     (OUT / ".nojekyll").write_text("")
 
 
