@@ -114,7 +114,7 @@ def page(fname, title, desc, body, active=None, schema=None, noindex=False):
 <link rel="icon" href="images/favicon.png" type="image/png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=pink3">
+<link rel="stylesheet" href="css/style.css?v=pink4">
 {ld}
 </head>
 <body>
@@ -320,7 +320,7 @@ def build():
     gallery = "".join(f'<li>{img(f"gallery/lash-{i:02d}.jpg", a)}</li>' for i, a in enumerate(GALLERY, 1))
 
     home = f'''<section class="hero">
-  {img("hero-lash.jpg", "Close-up portrait of a client with luxury lash extensions", "hero-media", eager=True)}
+  {img("hero-lash.jpg?v=2", "Close-up portrait of a client with luxury lash extensions", "hero-media", eager=True)}
   <div class="hero-shade"></div>
   <div class="container hero-content">
     <p class="eyebrow">Lynnwood, Washington</p>
