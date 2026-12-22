@@ -37,30 +37,25 @@ if (wanted && svcSelect) {
   if (match) svcSelect.value = match.value || match.text;
 }
 
-// Forms: submit to Formspree without leaving the page
+// Forms: send to the studio's email via FormSubmit without leaving the page
 document.querySelectorAll("form[data-ajax]").forEach((form) => {
   form.addEventListener("submit", async (ev) => {
-    const status = form.querySelector(".form-status");
-    if (form.action.includes("YOUR_FORM_ID")) {
-      ev.preventDefault();
-      status.className = "form-status err";
-      status.textContent = "Online form is not set up yet. Please call or message us on Instagram.";
-      return;
-    }
     ev.preventDefault();
+    const status = form.querySelector(".form-status");
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
     status.className = "form-status";
     status.textContent = "Sending…";
     try {
       const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(String(res.status));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === "false") throw new Error(data.message || String(res.status));
       form.reset();
       status.className = "form-status ok";
       status.textContent = "Thank you! We'll get back to you within 24 hours.";
     } catch (err) {
       status.className = "form-status err";
-      status.textContent = "Sorry, something went wrong. Please try again or call us.";
+      status.textContent = "Sorry, that didn't go through. Please call or text (425) 728-4277, or book online on Vagaro.";
     } finally {
       btn.disabled = false;
     }

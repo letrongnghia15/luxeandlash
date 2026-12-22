@@ -8,8 +8,8 @@ Static website for The Luxe and Lash (Lynnwood, WA), rebuilt from the GoDaddy Ai
 ## Before going live (TODO)
 1. **Images** – interim free Pexels photos are in `images/` (hero, lash-lift, studio .jpg). Replace with real studio photos using the same file names.
 2. **Phone** – (425) 728-4277 (done).
-3. **Booksy link** – replace `https://booksy.com` with the studio's own Booksy page.
-4. **Forms** – create a free form at formspree.io and replace `YOUR_FORM_ID`.
+3. **Booking** – all Book buttons go to Vagaro: https://www.vagaro.com/luxeandlash
+4. **Forms** – send to luxenlash2026@gmail.com via FormSubmit. The first submission triggers a one-time "Activate form" email to that inbox; click it once.
 5. **Reviews** – paste real client reviews in the "What Our Clients Say" section of `index.html` (template is in a comment there).
 6. **Team** – confirm the artist names/bios on `about.html` and `book.html`.
 7. **Hours** – confirm Saturday hours (the GoDaddy draft had both 10–6 and 10–7).

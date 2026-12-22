@@ -10,9 +10,12 @@ PHONE_TEL = "+14257284277"
 ADDR1, CITY, STATE, ZIP = "4629 168th St SW, Suite B", "Lynnwood", "WA", "98037"
 ADDR = f"{ADDR1}, {CITY}, {STATE} {ZIP}"
 MAPS = "https://maps.google.com/?q=4629%20168th%20St%20SW%2C%20Suite%20B%2C%20Lynnwood%2C%20WA%2098037"
-BOOKSY = "https://booksy.com"      # TODO: the studio's own Booksy page
+VAGARO = "https://www.vagaro.com/luxeandlash"
+VAGARO_SERVICES = VAGARO + "/services"
+EMAIL = "luxenlash2026@gmail.com"
+EXT = 'target="_blank" rel="noopener"'
 IG, FB, TT = "https://instagram.com/theluxeandlash", "https://facebook.com/theluxeandlash", "https://tiktok.com/@theluxeandlash"
-FORM = "https://formspree.io/f/YOUR_FORM_ID"   # TODO: Formspree form id
+FORM = "https://formsubmit.co/ajax/" + EMAIL
 HOURS = [("Tuesday – Friday", "10:00 am – 7:00 pm"), ("Saturday", "10:00 am – 6:00 pm"),
          ("Sunday", "11:00 am – 5:00 pm"), ("Monday", "Closed")]
 
@@ -23,6 +26,7 @@ ICON = {
  "tt": '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 4.5"/></svg>',
  "pin": '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
  "clock": '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ "mail": '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
  "phone": '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
 }
 
@@ -40,7 +44,7 @@ def header(active):
   <div class="container nav-wrap">
     <a class="logo" href="index.html" aria-label="{NAME} home">{LOGO}</a>
     <nav aria-label="Main"><ul class="nav-links" id="nav-links">{links}</ul></nav>
-    <a class="btn btn-outline btn-sm nav-cta" href="book.html">Book Now</a>
+    <a class="btn btn-outline btn-sm nav-cta" href="{VAGARO}" {EXT}>Book Now</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>'''
@@ -66,6 +70,7 @@ def footer():
         <li>{ICON["pin"]}<a href="{MAPS}" target="_blank" rel="noopener">{ADDR1}<br>{CITY}, {STATE} {ZIP}</a></li>
         <li>{ICON["clock"]}<span>{hours}</span></li>
         <li>{ICON["phone"]}<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
+        <li>{ICON["mail"]}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
       </ul>
     </div>
   </div>
@@ -80,7 +85,7 @@ def business_schema():
     return {
         "@context": "https://schema.org", "@type": "BeautySalon", "@id": SITE + "#business",
         "name": NAME, "url": SITE, "image": SITE + "images/hero.jpg", "logo": SITE + "images/logo.png",
-        "telephone": PHONE_TEL, "priceRange": "$$",
+        "telephone": PHONE_TEL, "email": EMAIL, "priceRange": "$$",
         "description": "Lash studio and spa in Lynnwood, WA offering classic, hybrid, volume and mega volume lash extensions, lash lifts and tints, facials, massage, and waxing.",
         "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": CITY, "addressRegion": STATE, "postalCode": ZIP, "addressCountry": "US"},
         "areaServed": ["Lynnwood", "Edmonds", "Mountlake Terrace", "Bothell", "Mill Creek", "Everett"],
@@ -88,7 +93,8 @@ def business_schema():
             {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "19:00"},
             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "18:00"},
             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "17:00"}],
-        "sameAs": [IG, FB, TT],
+        "sameAs": [IG, FB, TT, VAGARO],
+        "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": VAGARO, "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "result": {"@type": "Reservation", "name": "Book an appointment"}},
     }
 
 
@@ -115,6 +121,7 @@ def page(fname, title, desc, body, active=None, schema=None, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=pink5">
+{'<link rel="preload" as="image" href="images/hero-lash.jpg?v=2" fetchpriority="high">' if fname == "index.html" else ""}
 {ld}
 </head>
 <body>
@@ -142,7 +149,7 @@ def cta(title, text, eyebrow="Lynnwood, Washington", secondary=None):
     <p class="eyebrow">{eyebrow}</p>
     <h2 class="display">{title}</h2>
     <p class="lead">{text}</p>
-    <div class="btn-row center"><a class="btn btn-gold" href="book.html">Book Your Appointment {ARROW}</a>{sec}</div>
+    <div class="btn-row center"><a class="btn btn-gold" href="{VAGARO}" {EXT}>Book Your Appointment {ARROW}</a>{sec}</div>
     <p class="muted small cta-addr">{ADDR1} · {CITY}, {STATE} {ZIP}</p>
   </div>
 </section>'''
@@ -306,7 +313,7 @@ def build():
     <h3 class="title">{t}</h3>
     <p class="muted">{d}</p>
     <dl class="meta"><div><dt>Price</dt><dd class="gold">{p}</dd></div><div><dt>Duration</dt><dd>{dur}</dd></div></dl>
-    <a class="btn btn-outline btn-sm" href="book.html">Book Now {ARROW}</a>
+    <a class="btn btn-outline btn-sm" href="{VAGARO_SERVICES}" {EXT}>Book Now {ARROW}</a>
   </div>
 </article>'''
     why = [("Personalized Designs", "Every set is custom-mapped to your eye shape, lifestyle, and desired look."),
@@ -326,7 +333,7 @@ def build():
     <p class="eyebrow">Lynnwood, Washington</p>
     <h1 class="hero-title">Beautiful Lashes.<br><em>Unforgettable Confidence.</em></h1>
     <p class="lead">Discover your perfect lash look at The Luxe and Lash. From effortlessly natural to beautifully dramatic, enjoy personalized lash extensions, lifts, and tints — plus facials, massage, and waxing — designed to enhance your unique beauty.</p>
-    <div class="btn-row"><a class="btn btn-gold" href="book.html">Book Your Appointment {ARROW}</a><a class="btn btn-outline" href="services.html">Explore Our Services</a></div>
+    <div class="btn-row"><a class="btn btn-gold" href="{VAGARO}" {EXT}>Book Your Appointment {ARROW}</a><a class="btn btn-outline" href="services.html">Explore Our Services</a></div>
   </div>
   <a class="scroll-cue" href="#welcome">Scroll</a>
 </section>
@@ -384,11 +391,11 @@ def build():
   <div class="container narrow center reveal">
     <p class="eyebrow">Client Love</p>
     <h2 class="display">What Our Clients Say</h2>
-    <p class="lead">See real reviews from our clients on Google and Booksy, and tag <a class="gold" href="{IG}" target="_blank" rel="noopener">@theluxeandlash</a> to share your look.</p>
+    <p class="lead">See real reviews from our clients on Google and Vagaro, and tag <a class="gold" href="{IG}" target="_blank" rel="noopener">@theluxeandlash</a> to share your look.</p>
     <!-- Paste real client reviews here, one per block:
     <blockquote class="review"><p>"Review text"</p><footer>First name + last initial · Service</footer></blockquote>
     -->
-    <div class="btn-row center"><a class="btn btn-outline" href="{BOOKSY}" target="_blank" rel="noopener">Read Reviews on Booksy {ARROW}</a></div>
+    <div class="btn-row center"><a class="btn btn-outline" href="{VAGARO}" {EXT}>Read Reviews on Vagaro {ARROW}</a></div>
   </div>
 </section>
 
@@ -410,7 +417,7 @@ def build():
                 num = price.split("/")[0].replace("$", "").replace("+", "").replace(",", "").strip().split("–")[0]
                 offers.append({"@type": "Offer", "price": num, "priceCurrency": "USD",
                                "itemOffered": {"@type": "Service", "name": name.replace("&amp;", "&"), "category": gt.replace("&amp;", "&")}})
-        book = f'<a class="btn btn-outline btn-sm" href="book.html">Book {gt} {ARROW}</a>' if bookable else ""
+        book = f'<a class="btn btn-outline btn-sm" href="{VAGARO_SERVICES}" {EXT}>Book {gt} {ARROW}</a>' if bookable else ""
         groups += f'''<div class="svc-group reveal" id="{gid}">
   <div class="svc-group-head"><span class="num">{i:02d}</span><h2 class="title">{gt}</h2><p class="muted">{gd}</p></div>
   <ul class="menu-list">{trs}</ul>
@@ -485,12 +492,12 @@ def build():
     hours_short = "Tue–Fri 10am–7pm · Sat 10am–6pm · Sun 11am–5pm · Mon Closed"
     book = f'''<section class="page-hero"><div class="container narrow center">
   <p class="eyebrow">Appointments</p><h1 class="display-lg">Book Your Visit.</h1>
-  <p class="lead">Ready to elevate your lashes? Book directly through Booksy for instant confirmation, or send us a request below and we'll reach out to schedule your appointment.</p>
+  <p class="lead">Ready to elevate your lashes? Book online through Vagaro for instant confirmation, or send us a request below and we'll reach out to schedule your appointment.</p>
 </div></section>
 <section class="section"><div class="container two-col">
-  <div class="card reveal"><h2 class="title">Book Instantly on Booksy</h2>
+  <div class="card reveal"><h2 class="title">Book Instantly on Vagaro</h2>
     <p class="muted">The fastest way to secure your appointment. Browse real-time availability, choose your service and artist, and confirm your booking in minutes.</p>
-    <a class="btn btn-gold" href="{BOOKSY}" target="_blank" rel="noopener">Open Booksy {ARROW}</a></div>
+    <a class="btn btn-gold" href="{VAGARO}" {EXT}>Book on Vagaro {ARROW}</a></div>
   <div class="card reveal"><p class="eyebrow">Good to Know</p>
     <dl class="info-list"><div><dt>Location</dt><dd><a href="{MAPS}" target="_blank" rel="noopener">{ADDR}</a></dd></div><div><dt>Hours</dt><dd>{hours_short}</dd></div>
     <div><dt>Arrival</dt><dd>Please arrive with clean, makeup-free lashes for all extension services.</dd></div>
@@ -500,8 +507,8 @@ def build():
   <div class="section-head center reveal"><p class="eyebrow">Prefer to Request?</p><h2 class="display">Send a Booking Request</h2>
   <p class="lead">Fill out the form below and we'll get back to you within 24 hours to confirm your appointment details.</p></div>
   <form class="form reveal" action="{FORM}" method="POST" data-ajax>
-    <input type="hidden" name="_subject" value="New booking request — The Luxe and Lash">
-    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="_subject" value="New booking request — The Luxe and Lash"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="grid-2">
       <label>Full Name *<input name="name" required autocomplete="name" placeholder="Jane Smith"></label>
       <label>Email Address *<input name="email" type="email" required autocomplete="email" placeholder="jane@example.com"></label>
@@ -517,7 +524,7 @@ def build():
   </form>
 </div></section>'''
     page("book.html", "Book a Lash Appointment in Lynnwood, WA | The Luxe and Lash",
-         "Book lash extensions, facials, massage or waxing in Lynnwood, WA. Reserve on Booksy, call (425) 728-4277, or send a request and we'll confirm within 24 hours.",
+         "Book lash extensions, facials, massage or waxing in Lynnwood, WA. Book online on Vagaro, call (425) 728-4277, or send a request and we'll confirm within 24 hours.",
          book, "book.html")
 
     # ------------------------------------------------ contact
@@ -530,14 +537,14 @@ def build():
   <div class="stack">
     <div class="card reveal"><p class="eyebrow">{ICON["pin"]} Studio Location</p><p>{ADDR1}<br>{CITY}, {STATE} {ZIP}</p><a class="link-gold" href="{MAPS}" target="_blank" rel="noopener">Get Directions {ARROW}</a></div>
     <div class="card reveal"><p class="eyebrow">{ICON["clock"]} Studio Hours</p><dl class="hours">{hrs}</dl></div>
-    <div class="card reveal"><p class="eyebrow">Follow Along</p><ul class="follow"><li><a href="{IG}" target="_blank" rel="noopener">{ICON["ig"]} @theluxeandlash</a></li><li><a href="{FB}" target="_blank" rel="noopener">{ICON["fb"]} The Luxe and Lash</a></li><li><a href="tel:{PHONE_TEL}">{ICON["phone"]} {PHONE_DISPLAY}</a></li></ul></div>
-    <a class="btn btn-gold full" href="book.html">Book an Appointment {ARROW}</a>
+    <div class="card reveal"><p class="eyebrow">Follow Along</p><ul class="follow"><li><a href="{IG}" target="_blank" rel="noopener">{ICON["ig"]} @theluxeandlash</a></li><li><a href="{FB}" target="_blank" rel="noopener">{ICON["fb"]} The Luxe and Lash</a></li><li><a href="tel:{PHONE_TEL}">{ICON["phone"]} {PHONE_DISPLAY}</a></li><li><a href="mailto:{EMAIL}">{ICON["mail"]} {EMAIL}</a></li><li><a href="{VAGARO}" {EXT}>{ICON["clock"]} Book on Vagaro</a></li></ul></div>
+    <a class="btn btn-gold full" href="{VAGARO}" {EXT}>Book an Appointment {ARROW}</a>
   </div>
   <div class="reveal">
     <p class="eyebrow">Send a Message</p><h2 class="display">We'll Get Back to You</h2><p class="muted">Fill out the form and we'll respond within 24 hours.</p>
     <form class="form" action="{FORM}" method="POST" data-ajax>
-      <input type="hidden" name="_subject" value="New message — The Luxe and Lash website">
-      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="New message — The Luxe and Lash website"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="grid-2">
         <label>Full Name *<input name="name" required autocomplete="name" placeholder="Jane Smith"></label>
         <label>Email Address *<input name="email" type="email" required autocomplete="email" placeholder="jane@example.com"></label>
@@ -561,8 +568,8 @@ def build():
 <p>{NAME} respects your privacy. This page explains what we collect through this website and how we use it.</p>
 <h2>Information we collect</h2><p>When you submit a booking request or contact form, we receive the details you enter, such as your name, email address, phone number, the service you are interested in, and your message. Our hosting and form providers may also record basic technical data such as your IP address and browser type.</p>
 <h2>How we use it</h2><p>We use your information only to respond to you, schedule and manage appointments, and provide our services. We do not sell your personal information.</p>
-<h2>Third-party services</h2><p>This site uses Booksy for online booking, Formspree to deliver form submissions, Google Fonts, and an embedded Google Map. These providers process data under their own privacy policies.</p>
-<h2>Your choices</h2><p>To ask us to update or delete information you have sent us, contact us at <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or visit the studio at {ADDR}.</p>
+<h2>Third-party services</h2><p>This site uses Vagaro for online booking, FormSubmit to deliver form submissions by email, Google Fonts, and an embedded Google Map. These providers process data under their own privacy policies.</p>
+<h2>Your choices</h2><p>To ask us to update or delete information you have sent us, contact us at <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or <a href="mailto:{EMAIL}">{EMAIL}</a>, or visit the studio at {ADDR}.</p>
 <p class="muted small">Last updated: December 2026</p></div></section>'''
     page("privacy.html", "Privacy Policy | The Luxe and Lash", "How The Luxe and Lash collects and uses information submitted through its website.", privacy)
     terms = f'''<section class="page-hero"><div class="container narrow"><p class="eyebrow">Legal</p><h1 class="display-lg">Terms of Service</h1></div></section>
