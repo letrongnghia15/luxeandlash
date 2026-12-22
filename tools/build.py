@@ -115,7 +115,7 @@ def page(fname, title, desc, body, active=None, schema=None, noindex=False):
 <link rel="icon" href="images/favicon.png" type="image/png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=pink5">
+<link rel="stylesheet" href="css/style.css?v=pink6">
 {'<link rel="preload" as="image" href="images/hero-lash.jpg?v=2" fetchpriority="high">' if fname == "index.html" else ""}
 {ld}
 </head>
