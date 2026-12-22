@@ -476,6 +476,9 @@ def build():
   <div class="section-head center reveal"><p class="eyebrow">Your Visit</p><h2 class="display">What to Expect</h2>
   <p class="lead">Lash extensions, lifts, facials, massage, and waxing, all in one Lynnwood studio.</p></div>
   <div class="team-grid three">{team_html}</div>
+  <div class="section-head center reveal mt"><p class="eyebrow">Your Specialists</p><h2 class="display">Ilin Tsai &amp; Thao Chu</h2>
+  <p class="lead">Book with either specialist online, or call (425) 728-4277 and we'll match you with the right one for your service.</p>
+  <div class="btn-row center"><a class="btn btn-gold" href="{VAGARO}" {EXT}>Book Your Appointment {ARROW}</a></div></div>
 </div></section>
 {cta("Come Experience the Difference.", "Book your appointment and discover what it feels like to be in the hands of artists who truly care.", "Lynnwood, Washington", ("services.html", "View Services"))}'''
     page("about.html", "About Us — Our Story | The Luxe and Lash Lash Studio &amp; Spa, Lynnwood",
