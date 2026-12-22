@@ -280,3 +280,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   .hero-content { padding: 1.5rem 0 3.5rem; }
 }
 @media (max-width: 380px) { .nav-wrap { gap: .5rem; } .logo-mark { height: 40px; } .logo-name { height: 31px; } }
+
+.team-grid.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) { .team-grid.three { grid-template-columns: 1fr; } }

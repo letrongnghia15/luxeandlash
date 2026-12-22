@@ -57,11 +57,6 @@ def footer():
     <div>
       <a class="logo" href="index.html">{LOGO_FULL}</a>
       <p class="muted footer-tag">Elevate Your Beauty.<br>Define Your Confidence.</p>
-      <div class="socials">
-        <a href="{IG}" aria-label="Instagram" target="_blank" rel="noopener">{ICON["ig"]}</a>
-        <a href="{FB}" aria-label="Facebook" target="_blank" rel="noopener">{ICON["fb"]}</a>
-        <a href="{TT}" aria-label="TikTok" target="_blank" rel="noopener">{ICON["tt"]}</a>
-      </div>
     </div>
     <div><h3 class="eyebrow">Navigate</h3><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div><h3 class="eyebrow">Services</h3><ul class="footer-links"><li><a href="services.html#lashes">Lash Extensions</a></li><li><a href="services.html#tint-lamination">Lash Lift &amp; Tint</a></li><li><a href="services.html#facials">Facials</a></li><li><a href="services.html#massage">Massage</a></li><li><a href="services.html#waxing">Waxing</a></li><li><a href="services.html#training">Lash Training</a></li></ul></div>
@@ -93,7 +88,7 @@ def business_schema():
             {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "19:00"},
             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "18:00"},
             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "17:00"}],
-        "sameAs": [IG, FB, TT, VAGARO],
+        "sameAs": [VAGARO],
         "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": VAGARO, "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "result": {"@type": "Reservation", "name": "Book an appointment"}},
     }
 
@@ -346,7 +341,7 @@ def build():
     </div>
     <div class="reveal">
       <p class="lead">We are a professional lash studio in Lynnwood, WA dedicated to enhancing your natural beauty through personalized lash services, expert techniques, and meticulous attention to detail. Every appointment is a bespoke experience crafted just for you.</p>
-      <div class="stats"><div><strong>500+</strong><span>Happy Clients</span></div><div><strong>8+</strong><span>Lash Styles</span></div><div><strong>100%</strong><span>Premium Products</span></div></div>
+      <div class="stats"><div><strong>60+</strong><span>Services</span></div><div><strong>5</strong><span>Lash Styles</span></div><div><strong>7</strong><span>Facials</span></div></div>
     </div>
   </div>
 </section>
@@ -375,7 +370,7 @@ def build():
       <h2 class="display">Luxury You Can Feel. Results You Can See.</h2>
       <p class="muted">The Luxe and Lash was born from a passion for the art of lash design and a belief that every person deserves to feel extraordinary. Located in the heart of Lynnwood, WA, our studio is a sanctuary of beauty — where premium products, expert technique, and genuine care come together.</p>
       <p class="muted">We believe luxury should be accessible. Our services are designed to deliver a high-end experience at a price point that welcomes everyone, from first-timers to devoted regulars.</p>
-      <a class="btn btn-outline" href="about.html">Meet Our Team {ARROW}</a>
+      <a class="btn btn-outline" href="about.html">Our Story {ARROW}</a>
     </div>
   </div>
 </section>
@@ -391,7 +386,7 @@ def build():
   <div class="container narrow center reveal">
     <p class="eyebrow">Client Love</p>
     <h2 class="display">What Our Clients Say</h2>
-    <p class="lead">See real reviews from our clients on Google and Vagaro, and tag <a class="gold" href="{IG}" target="_blank" rel="noopener">@theluxeandlash</a> to share your look.</p>
+    <p class="lead">See real reviews from our clients on Google and Vagaro.</p>
     <!-- Paste real client reviews here, one per block:
     <blockquote class="review"><p>"Review text"</p><footer>First name + last initial · Service</footer></blockquote>
     -->
@@ -455,13 +450,13 @@ def build():
               ("Premium Standards", "We use only the highest-quality products — from adhesives to lash fibers — because your natural lashes deserve nothing less."),
               ("Continuous Growth", "Beauty is always evolving. We invest in ongoing education and training to stay at the forefront of lash artistry.")]
     val_html = "".join(f'<div class="why-card reveal"><span class="num">0{i}</span><h3 class="title-sm">{t}</h3><p class="muted">{d}</p></div>' for i, (t, d) in enumerate(values, 1))
-    team = [("Mia Nguyen", "Lead Lash Artist &amp; Founder", "With over 6 years of experience in lash artistry, Mia founded The Luxe and Lash to create a space where luxury and accessibility meet. She specializes in volume and mega volume sets and is known for her meticulous attention to symmetry and detail.", ["Volume Sets", "Mega Volume", "Lash Design"]),
-            ("Sofia Reyes", "Senior Lash Artist", "Sofia brings a background in fine arts to her lash work, approaching every set with a designer's eye. She excels at hybrid and classic sets and has a gift for creating natural-looking results that enhance each client's unique features.", ["Classic Sets", "Hybrid Sets", "Lash Lifts"])]
+    expect = [("Custom Lash Mapping", "Every set starts with a quick consultation so your lashes are mapped to your eye shape, lifestyle, and the look you want, from natural to dramatic.", ["Classic", "Hybrid", "Volume"]),
+              ("A Calm, Private Studio", "Relax in a quiet treatment room. Massage guests can arrive 15 minutes early to enjoy our dry sauna capsule.", ["Lashes", "Facials", "Massage"]),
+              ("Queen Lash Training", "Want to become a lash artist? We offer one-on-one eyelash extension courses, from a 1-day classic course to our 8-day Ultimate training.", ["1-on-1", "Classic", "Volume"])]
     team_html = ""
-    for n, r, b, tags in team:
-        initials = "".join(w[0] for w in n.split())
-        t = "".join(f"<li>{x}</li>" for x in tags)
-        team_html += f'<article class="team-card reveal"><div class="avatar" aria-hidden="true">{initials}</div><h3 class="title">{n}</h3><p class="eyebrow">{r}</p><p class="muted">{b}</p><ul class="tags">{t}</ul></article>'
+    for n, b, tags in expect:
+        tg = "".join(f"<li>{x}</li>" for x in tags)
+        team_html += f'<article class="team-card reveal"><h3 class="title">{n}</h3><p class="muted">{b}</p><ul class="tags">{tg}</ul></article>'
     about = f'''<section class="page-hero"><div class="container narrow center">
   <p class="eyebrow">Our Story</p><h1 class="display-lg">Born from a Passion for Beauty.</h1>
   <p class="lead">The Luxe and Lash is more than a studio — it's a sanctuary in Lynnwood, WA where artistry, precision, and genuine care come together to make you feel extraordinary.</p>
@@ -478,13 +473,13 @@ def build():
   <div class="why-grid four">{val_html}</div>
 </div></section>
 <section class="section"><div class="container">
-  <div class="section-head center reveal"><p class="eyebrow">Meet the Artists</p><h2 class="display">The Hands Behind Your Lashes</h2>
-  <p class="lead">Our certified lash artists bring years of experience, a passion for detail, and a genuine love for their craft to every appointment.</p></div>
-  <div class="team-grid">{team_html}</div>
+  <div class="section-head center reveal"><p class="eyebrow">Your Visit</p><h2 class="display">What to Expect</h2>
+  <p class="lead">Lash extensions, lifts, facials, massage, and waxing, all in one Lynnwood studio.</p></div>
+  <div class="team-grid three">{team_html}</div>
 </div></section>
 {cta("Come Experience the Difference.", "Book your appointment and discover what it feels like to be in the hands of artists who truly care.", "Lynnwood, Washington", ("services.html", "View Services"))}'''
-    page("about.html", "About Us — Our Story &amp; Lash Artists | The Luxe and Lash Lynnwood",
-         "Meet the certified lash artists behind The Luxe and Lash, a private luxury lash studio in Lynnwood, WA built on artistry, genuine care, and premium products.",
+    page("about.html", "About Us — Our Story | The Luxe and Lash Lash Studio &amp; Spa, Lynnwood",
+         "The Luxe and Lash is a lash studio and spa in Lynnwood, WA offering custom lash extensions, facials, massage, waxing, and one-on-one lash training.",
          about, "about.html")
 
     # ------------------------------------------------ book
@@ -496,7 +491,7 @@ def build():
 </div></section>
 <section class="section"><div class="container two-col">
   <div class="card reveal"><h2 class="title">Book Instantly on Vagaro</h2>
-    <p class="muted">The fastest way to secure your appointment. Browse real-time availability, choose your service and artist, and confirm your booking in minutes.</p>
+    <p class="muted">The fastest way to secure your appointment. Browse real-time availability, choose your service, and confirm your booking in minutes.</p>
     <a class="btn btn-gold" href="{VAGARO}" {EXT}>Book on Vagaro {ARROW}</a></div>
   <div class="card reveal"><p class="eyebrow">Good to Know</p>
     <dl class="info-list"><div><dt>Location</dt><dd><a href="{MAPS}" target="_blank" rel="noopener">{ADDR}</a></dd></div><div><dt>Hours</dt><dd>{hours_short}</dd></div>
@@ -514,8 +509,7 @@ def build():
       <label>Email Address *<input name="email" type="email" required autocomplete="email" placeholder="jane@example.com"></label>
       <label>Phone Number<input name="phone" type="tel" autocomplete="tel" placeholder="(425) 555-0100"></label>
       <label>Service *<select name="service" required><option value="">Select a service…</option>{opts}</select></label>
-      <label>Preferred Artist<select name="artist"><option>No preference</option><option>Mia Nguyen</option><option>Sofia Reyes</option></select></label>
-      <label>Preferred Date<input name="preferred_date" type="date"></label>
+            <label>Preferred Date<input name="preferred_date" type="date"></label>
       <label>Preferred Time<select name="preferred_time"><option>No preference</option><option>Morning (10am – 12pm)</option><option>Afternoon (12pm – 4pm)</option><option>Evening (4pm – 7pm)</option></select></label>
     </div>
     <label>Notes<textarea name="notes" rows="4" placeholder="Any questions, allergies, or special requests…"></textarea></label>
@@ -537,7 +531,7 @@ def build():
   <div class="stack">
     <div class="card reveal"><p class="eyebrow">{ICON["pin"]} Studio Location</p><p>{ADDR1}<br>{CITY}, {STATE} {ZIP}</p><a class="link-gold" href="{MAPS}" target="_blank" rel="noopener">Get Directions {ARROW}</a></div>
     <div class="card reveal"><p class="eyebrow">{ICON["clock"]} Studio Hours</p><dl class="hours">{hrs}</dl></div>
-    <div class="card reveal"><p class="eyebrow">Follow Along</p><ul class="follow"><li><a href="{IG}" target="_blank" rel="noopener">{ICON["ig"]} @theluxeandlash</a></li><li><a href="{FB}" target="_blank" rel="noopener">{ICON["fb"]} The Luxe and Lash</a></li><li><a href="tel:{PHONE_TEL}">{ICON["phone"]} {PHONE_DISPLAY}</a></li><li><a href="mailto:{EMAIL}">{ICON["mail"]} {EMAIL}</a></li><li><a href="{VAGARO}" {EXT}>{ICON["clock"]} Book on Vagaro</a></li></ul></div>
+    <div class="card reveal"><p class="eyebrow">Reach Us</p><ul class="follow"><li><a href="tel:{PHONE_TEL}">{ICON["phone"]} {PHONE_DISPLAY}</a></li><li><a href="mailto:{EMAIL}">{ICON["mail"]} {EMAIL}</a></li><li><a href="{VAGARO}" {EXT}>{ICON["clock"]} Book on Vagaro</a></li></ul></div>
     <a class="btn btn-gold full" href="{VAGARO}" {EXT}>Book an Appointment {ARROW}</a>
   </div>
   <div class="reveal">
