@@ -226,9 +226,9 @@ MENU = [
         ("Detox Foot Soak", "Detox herbal foot bath", "20 min", "$35"),
     ], False),
     ("packages", "Spa Packages", "Combine our favorite treatments into one relaxing visit.", [
-        ("Tranquil Escape", "60-min Swedish massage and Classic Hydrating Facial", "", "$185"),
-        ("Total Renewal", "90-min Deep Tissue massage, Sea Salt Scrub, and Radiance Facial", "", "$285"),
-        ("Couples Retreat", "Two 60-min massages with detox foot soak", "", "$240"),
+        ("Tranquil Escape", "60-min Swedish massage and Classic Hydrating Facial", "2 hr", "$185"),
+        ("Total Renewal", "90-min Deep Tissue massage, Sea Salt Scrub, and Radiance Facial", "2 hr", "$285"),
+        ("Couples Retreat", "Two 60-min massages with detox foot soak", "2 hr", "$240"),
     ], True),
     ("waxing", "Waxing", "Smooth, clean results with gentle, professional waxing.", [
         ("Eyebrow Wax", "", "15 min", "$25"),
