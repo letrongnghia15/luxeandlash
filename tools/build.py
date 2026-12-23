@@ -83,6 +83,8 @@ def business_schema():
         "telephone": PHONE_TEL, "email": EMAIL, "priceRange": "$$",
         "description": "Lash studio and spa in Lynnwood, WA offering classic, hybrid, volume and mega volume lash extensions, lash lifts and tints, facials, massage, and waxing.",
         "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": CITY, "addressRegion": STATE, "postalCode": ZIP, "addressCountry": "US"},
+        "geo": {"@type": "GeoCoordinates", "latitude": 47.8457, "longitude": -122.2975},
+        "hasMap": MAPS,
         "areaServed": ["Lynnwood", "Edmonds", "Mountlake Terrace", "Bothell", "Mill Creek", "Everett"],
         "openingHoursSpecification": [
             {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "19:00"},
@@ -129,6 +131,7 @@ def page(fname, title, desc, body, active=None, schema=None, noindex=False):
 </body>
 </html>
 '''
+    html = html.replace('href="index.html"', 'href="./"')
     (OUT / fname).write_text(html, encoding="utf-8")
 
 
@@ -583,8 +586,8 @@ def build():
     page("404.html", "Page Not Found | The Luxe and Lash", "This page could not be found.", nf, noindex=True)
 
     # ------------------------------------------------ seo files
-    pages = ["", "services.html", "about.html", "book.html", "contact.html", "privacy.html", "terms.html"]
-    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>2026-12-08</lastmod><priority>{'1.0' if p == '' else '0.8' if p in pages[1:5] else '0.3'}</priority></url>\n" for p in pages)
+    pages = ["", "services.html", "book.html", "about.html", "contact.html"]
+    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>2026-12-23</lastmod><priority>{'1.0' if p == '' else '0.9' if p == 'services.html' else '0.7'}</priority></url>\n" for p in pages)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     (OUT / ".nojekyll").write_text("")
